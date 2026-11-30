@@ -1,0 +1,80 @@
+# Komorebi — Học tiếng Nhật từ đầu
+
+Ứng dụng local bằng tiếng Việt, không cần tài khoản hay cài thư viện.
+
+## Chạy
+
+Trong thư mục `nihongo`, chạy:
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Mở http://127.0.0.1:8765. Dừng bằng Ctrl+C. Có thể mở trực tiếp `index.html`, nhưng chạy server giúp lưu trữ ổn định theo cùng địa chỉ trình duyệt.
+
+## Lộ trình
+
+1. Hiragana: học 5 chữ mỗi buổi. Chạm thẻ để nghe, đánh dấu đã học, viết theo hình mờ rồi luyện tập.
+2. Katakana: luyện từng hàng như Hiragana. Có thêm các hàng âm đục và bán đục.
+3. N5: 49 từ vựng khởi đầu theo chủ đề và 10 mẫu ngữ pháp kèm ví dụ và câu hỏi. Đây là nội dung nhập môn, không phải toàn bộ giáo trình N5.
+4. Ôn tập: nhận diện chữ, nghe chọn chữ, từ đến hạn. Từ nhớ đúng có khoảng cách ôn 1, 2, 4… ngày; sai sẽ ôn lại sau 10 phút.
+
+Tiến độ, mục tiêu và XP được lưu bằng localStorage. Dùng Cài đặt → Xuất tiến độ để sao lưu. Không lưu dữ liệu nhạy cảm. Mỗi lượt thao tác học được tính vào mục tiêu; không phải số phút học thực tế.
+
+Phát âm dùng Web Speech API và giọng Nhật của thiết bị; mức hỗ trợ/offline tùy hệ điều hành. Luyện viết là bảng vẽ tự do, chưa chấm nét tự động. Phông chữ Google được tải khi có mạng; mất mạng tự dùng phông hệ thống, các chức năng học vẫn hoạt động (trừ giọng đọc cần mạng).
+
+## Phím tắt
+
+- Từ vựng: Space lật thẻ, ← → chuyển từ.
+- Câu hỏi: 1–4 chọn đáp án, Enter sang câu tiếp theo.
+
+## Cấu trúc
+
+- index.html: trang chạy ứng dụng
+- style.css: giao diện responsive
+- data.js: dữ liệu chữ, từ vựng, ngữ pháp
+- app.js: tương tác, lưu tiến độ, lịch ôn tập
+
+## Học theo từng bài
+
+Chọn **Học từng bài** trong menu. Lộ trình có 47 bài: 15 Hiragana, 15 Katakana, 7 chủ đề từ vựng và 10 ngữ pháp N5 nhập môn.
+
+Mỗi bài đi qua **Học mới → Luyện nhớ → Kiểm tra**. Trong phần luyện nhớ, tự nhớ trước rồi lật đáp án để tiếp tục. Bài kiểm tra cần đúng ít nhất 80%; với bài ngữ pháp một câu hỏi, cần trả lời đúng câu đó. Có thể học lại bài chưa đạt hoặc chuyển đến bất kỳ bài nào trong danh sách.
+
+Ứng dụng tự lưu giai đoạn, vị trí và câu trả lời sau mỗi thao tác. Vào lại bài đang học để tiếp tục. Khi hoàn thành bài, chữ được đánh dấu đã học; từ vựng mới được đưa vào lịch ôn sau một ngày. XP hoàn thành chỉ được cộng một lần cho mỗi bài. Bản sao lưu cũ vẫn nhập được; bản mới bao gồm cả tiến độ bài học.
+
+Kiểm tra logic bài học: `node test-lessons.cjs`.
+
+## Test phản xạ bảng chữ cái
+
+Chọn **⚡ Test phản xạ** trong menu:
+
+- Chọn Hiragana, Katakana hoặc trộn hai bảng.
+- Phạm vi: 46 chữ cơ bản mỗi bảng, thêm âm đục/bán đục, hoặc chỉ chữ đã học.
+- 4 tốc độ: chậm 8 giây, vừa 5 giây, nhanh 3 giây, siêu tốc 1,5 giây mỗi câu.
+- Phiên 10, 20 hoặc 40 câu. Hai chiều: chữ → cách đọc, cách đọc → chữ.
+- Trả lời bằng chuột/cảm ứng hoặc phím 1–4; Chọn đáp án hoặc hết giờ sẽ tự chuyển sang câu tiếp theo. Kết quả câu trước hiển thị bên dưới câu mới; câu cuối tự mở kết quả.
+- Có nút tạm dừng; chuyển tab tự tạm dừng và ẩn câu hỏi. Khi tiếp tục, thời gian còn lại được giữ nguyên. Tải lại trang sẽ bỏ phiên đang chạy.
+- Đúng: 100 điểm và tối đa 50 điểm thưởng theo thời gian còn lại. Sai/hết giờ: 0 điểm. XP: 2 cho mỗi câu đúng, cộng khi kết thúc phiên.
+- Kết quả gồm độ chính xác, thời gian trung bình của câu đúng, chuỗi đúng dài nhất, số câu hết giờ và các chữ cần luyện lại. Nếu có ít hơn 4 chữ cần ôn, ứng dụng bổ sung chữ khác để tạo đáp án lựa chọn.
+- Lưu tối đa 20 phiên, hiển thị 5 phiên gần nhất. Lịch sử được đưa vào bản sao lưu. Điểm phụ thuộc cả phạm vi, chiều câu hỏi và tốc độ; so sánh các phiên có cùng cấu hình.
+
+Kiểm tra đồng hồ và tính điểm: `node test-reflex.cjs`.
+
+## Luyện chính xác sau khi học xong bảng chữ
+
+Mục **Luyện chính xác** (`#drills`) có 50 câu gốc với đáp án được chọn theo cặp dễ nhầm: hình chữ, âm đục/bán đục, âm ghép và chữ nhỏ, âm ngắt っ/ッ, trường âm. Có bài tổng hợp và nhóm chữ hay sai. Các cụm dùng cho luyện cách đọc không nhất thiết là từ vựng có nghĩa.
+
+Ba cách luyện: chữ → romaji; romaji → chữ; tự gõ romaji. Chọn 12/24/40 câu; một phiên có thể lặp câu để củng cố. Chọn đáp án là chuyển ngay; câu trước có phản hồi bên dưới. Kết quả cuối phiên lưu lại toàn bộ câu sai, đáp án đúng và nút nghe mẫu. Giọng tổng hợp phụ thuộc thiết bị, không thay thế bài nghe thu âm chuẩn.
+
+Thống kê lỗi được lưu sau mỗi câu và đi kèm bản sao lưu. Một mục từng sai còn trong nhóm cần ôn cho đến khi đúng 3 lần liên tiếp. Tiến độ bài học cũ được giữ nguyên; ứng dụng không tự đánh dấu hoàn thành các bài chỉ dựa trên lời khai đã học.
+
+Kiểm tra: `node test-drills.cjs`.
+
+## Deploy lên Netlify
+
+Kết nối repository GitHub `duongdangthanh/fuyu-japanese` với Netlify và chọn nhánh `main`. Để Base directory trống. Cấu hình trong `netlify.toml` tự đặt build command là `node build.cjs` và publish directory là `dist`. Không cần biến môi trường hay dịch vụ backend. Build chỉ sao chép các tài nguyên chạy ứng dụng, không đưa tệp test và tài liệu vào website.
+
+Chạy `npm test` để kiểm tra và `npm run build` để tạo bản deploy trên máy.
+
+Khi website đã deploy, điện thoại và tablet truy cập URL HTTPS của Netlify, không cần cùng Wi-Fi với máy tính. Tiến độ vẫn lưu riêng theo trình duyệt và tên miền; dữ liệu local ở `127.0.0.1` không tự chuyển sang Netlify. Xuất bản sao lưu trên địa chỉ local, rồi nhập lại trên website Netlify nếu muốn tiếp tục tiến độ cũ. Ứng dụng chưa đồng bộ tiến độ giữa các thiết bị.
