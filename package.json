@@ -5,8 +5,10 @@
   "description": "Ứng dụng học tiếng Nhật bằng tiếng Việt: bảng chữ cái, luyện phản xạ và N5 nhập môn.",
   "scripts": {
     "build": "node build.cjs",
-    "test": "node test-lessons.cjs && node test-reflex.cjs && node test-drills.cjs",
+    "test": "node test-lessons.cjs && node test-reflex.cjs && node test-drills.cjs && node test-reading.cjs",
     "start": "python3 -m http.server 8765 --bind 127.0.0.1"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

@@ -78,3 +78,13 @@ Kết nối repository GitHub `duongdangthanh/fuyu-japanese` với Netlify và c
 Chạy `npm test` để kiểm tra và `npm run build` để tạo bản deploy trên máy.
 
 Khi website đã deploy, điện thoại và tablet truy cập URL HTTPS của Netlify, không cần cùng Wi-Fi với máy tính. Tiến độ vẫn lưu riêng theo trình duyệt và tên miền; dữ liệu local ở `127.0.0.1` không tự chuyển sang Netlify. Xuất bản sao lưu trên địa chỉ local, rồi nhập lại trên website Netlify nếu muốn tiếp tục tiến độ cũ. Ứng dụng chưa đồng bộ tiến độ giữa các thiết bị.
+
+## Bài đọc dài trộn chữ
+
+Vào **Bài đọc trộn chữ** (`#reading`) để tạo 64/128/256 cụm ngẫu nhiên, chia thành các dòng 8 cụm. Chọn Hiragana, Katakana hoặc hai bảng trộn; phạm vi cơ bản, nâng cao (âm đục/bán đục, âm ghép, âm ngắt và trường âm), hoặc tất cả. Mỗi cụm giữ nguyên âm ghép hoặc chuỗi luyện âm, không cắt rời chữ nhỏ.
+
+Có chế độ giãn chữ/liền mạch, hiện/ẩn romaji, chạm từng cụm để xem cách đọc và nghe, nghe từng dòng. Tự gõ romaji theo từng cụm, cách nhau bằng dấu cách để chấm từng dòng. Tô màu từng cụm đúng/sai; câu trả lời thừa cũng được tính vào tổng để tránh đạt 100% khi nhập thêm nội dung. Có thể sửa và chấm lại. Chưa chấm phát âm bằng microphone.
+
+Đây là chuỗi ngẫu nhiên không mang nghĩa, không phải đoạn văn tiếng Nhật tự nhiên. Giọng đọc tổng hợp phụ thuộc thiết bị và có thể không đọc đúng nhịp chuỗi vô nghĩa. Bài đọc và kết quả chỉ giữ trong phiên trang đang mở, không đưa vào bản sao lưu. Tạo bài mới có bước xác nhận thay thế bài hiện tại.
+
+Kiểm tra: `node test-reading.cjs`.
