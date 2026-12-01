@@ -106,3 +106,9 @@ Kiểm tra: `npm test` (gồm kiểm tra 998 dòng nguồn và romaji).
 ### Luyện từ vựng hai chiều
 
 Trong mỗi bài Minna và mục Ôn tập, chọn **Tiếng Nhật → nghĩa Việt**, **Nghĩa Việt → tiếng Nhật**, hoặc **Trộn hai chiều** trước khi bắt đầu kiểm tra. Mặc định trộn cân bằng hai chiều (số câu lẻ chênh một câu). Chiều ngược chỉ hiển thị nghĩa làm đề bài; các lựa chọn hiển thị từ tiếng Nhật kèm kana khi khác cách viết. Từ có cùng nghĩa chính xác với đáp án được loại khỏi lựa chọn nhiễu để tránh hai đáp án đúng. Điểm tốt nhất của bài là điểm chung các chiều. Bài Minna vẫn tự chuyển câu sau khi chọn; phần ôn theo lịch giữ bước xem phản hồi và tiếp tục.
+
+### Chỉ đọc và tự nhớ nghĩa
+
+Trong mỗi bài Minna, chọn **Kiểu kiểm tra → Chỉ đọc · tự nhớ nghĩa**, rồi bấm kiểm tra bài. Chỉ hiện tiếng Nhật và kana, không có romaji, nghĩa hay đáp án lựa chọn. Tự nghĩ/nói nghĩa hoặc ghi phỏng đoán vào ô tùy chọn, rồi bấm **Hiện nghĩa để đối chiếu**. Sau khi xem nghĩa, chọn **Nhớ đúng** hoặc **Cần ôn lại** để chuyển ngay sang từ tiếp theo.
+
+Cuối phiên hiển thị tỷ lệ tự đánh giá và các từ chưa nhớ; có thể chỉ luyện lại nhóm đó. Kết quả tự đánh giá không được gộp vào điểm trắc nghiệm tốt nhất. Không sử dụng microphone và không chấm lời nói/nghĩa tiếng Việt tự động. Phiên tự nhớ chưa được lưu khi tải lại trang hoặc thoát bài.
