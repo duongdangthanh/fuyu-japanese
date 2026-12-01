@@ -91,10 +91,14 @@ Kiểm tra: `node test-reading.cjs`.
 
 ## Từ vựng theo Minna no Nihongo sơ cấp 1
 
-Trong **Từ vựng N5**, chọn tab **Minna no Nihongo · Bài 1–25**. Cấu trúc sơ cấp I có 25 bài theo [thông tin của nhà xuất bản 3A Network](https://www.3anet.co.jp/en/minnaqa.html). Bộ mặc định trong ứng dụng là **150 từ bổ trợ tự biên soạn (6 từ mỗi bài)** theo chủ đề, không phải bản chép hay danh sách đầy đủ từ vựng chính thức; cần đối chiếu với phiên bản sách đang sử dụng.
+Trong **Từ vựng N5**, chọn tab **Minna no Nihongo · Bài 1–25**. Bộ hiện tại có đầy đủ **998 mục từ từ tài liệu Markdown do người dùng cung cấp**, thay cho bộ bổ trợ 150 từ trước đây. Kana, kanji, nghĩa, thứ tự và ghi chú của mọi dòng được giữ nguyên. “Đầy đủ” là theo tài liệu này; các phiên bản sách có thể khác nhau.
 
-Mỗi bài có thẻ lật, phát âm, đánh dấu đã học, chuyển bài và kiểm tra nghĩa riêng. Kiểm tra chọn xong tự sang câu tiếp theo; kết quả lưu điểm tốt nhất và liệt kê từ sai. Có thể chuyển lại tab từ vựng theo chủ đề để dùng bộ N5 ban đầu.
+Nguồn gốc được giữ tại `content/minna_no_nihongo_so_cap_1_tu_vung.md`. `scripts/import-minna.cjs` kiểm tra 25 bài, sinh dữ liệu `book-data.js`, ghi tổng số mục và SHA-256 của nguồn. Build tự tạo lại dữ liệu để không bỏ quên thay đổi trong tài liệu. `test-minna-source.cjs` so sánh từng dòng với nguồn, kiểm tra không bỏ sót mục nào.
 
-Để dùng danh sách của mình, mở **Thêm từ trong sách của bạn vào bài…**, nhập từng dòng theo mẫu `từ | cách đọc kana | romaji | nghĩa tiếng Việt`. Tối đa 200 từ nhập thêm mỗi bài, bỏ qua từ trùng từ/cách đọc. Dữ liệu riêng chỉ lưu trong trình duyệt, được đưa vào bản sao lưu JSON cùng tiến độ học từng bài. Các bản sao lưu cũ vẫn nhập được. Sau khi đánh dấu đã học, từ được thêm vào lịch ôn hiện có. Trình duyệt khác/thiết bị khác cần nhập bản sao lưu để chuyển dữ liệu.
+Romaji được bổ sung bằng bộ chuyển kana theo kiểu Hepburn trong `scripts/kana-romaji.cjs`, có xử lý âm ghép, っ nhỏ, trường âm, katakana mở rộng và một số câu chào/trợ từ đặc biệt. Nguyên âm dài được viết bằng chữ lặp theo kana (ou, ei, aa...), không dùng dấu macron. Romaji hỗ trợ nhận diện chữ; không thể hiện trọng âm cao độ. Các phần trong ngoặc và mẫu có dấu ~ vẫn giữ vai trò ghi chú, không phải đọc thành một từ liền. Nút nghe bỏ phần trong ngoặc và chọn cách đọc chính khi có nhiều biến thể.
 
-Kiểm tra: `node test-book.cjs`.
+Mỗi bài có thẻ lật, phát âm, đánh dấu đã học, chuyển bài và kiểm tra nghĩa riêng. Kiểm tra chọn xong tự sang câu; kết quả lưu điểm tốt nhất và liệt kê từ sai. Điểm kiểm tra của bộ 6 từ cũ được đặt lại khi nâng cấp sang bộ đầy đủ; dữ liệu từ đã đánh dấu học và từ riêng vẫn giữ, khớp theo từ/cách đọc. Từ riêng và tiến độ đi kèm bản sao lưu JSON. Tab từ vựng N5 theo chủ đề vẫn hoạt động.
+
+Mục **Thêm từ trong sách của bạn vào bài…** nhận mỗi dòng theo mẫu `từ | cách đọc kana | romaji | nghĩa tiếng Việt`; tối đa 200 từ thêm mỗi bài. Dữ liệu riêng lưu trong trình duyệt. Sau khi đánh dấu đã học, từ được đưa vào lịch ôn hiện có.
+
+Kiểm tra: `npm test` (gồm kiểm tra 998 dòng nguồn và romaji).
