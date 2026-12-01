@@ -88,3 +88,13 @@ Có chế độ giãn chữ/liền mạch, hiện/ẩn romaji, chạm từng c�
 Đây là chuỗi ngẫu nhiên không mang nghĩa, không phải đoạn văn tiếng Nhật tự nhiên. Giọng đọc tổng hợp phụ thuộc thiết bị và có thể không đọc đúng nhịp chuỗi vô nghĩa. Bài đọc và kết quả chỉ giữ trong phiên trang đang mở, không đưa vào bản sao lưu. Tạo bài mới có bước xác nhận thay thế bài hiện tại.
 
 Kiểm tra: `node test-reading.cjs`.
+
+## Từ vựng theo Minna no Nihongo sơ cấp 1
+
+Trong **Từ vựng N5**, chọn tab **Minna no Nihongo · Bài 1–25**. Cấu trúc sơ cấp I có 25 bài theo [thông tin của nhà xuất bản 3A Network](https://www.3anet.co.jp/en/minnaqa.html). Bộ mặc định trong ứng dụng là **150 từ bổ trợ tự biên soạn (6 từ mỗi bài)** theo chủ đề, không phải bản chép hay danh sách đầy đủ từ vựng chính thức; cần đối chiếu với phiên bản sách đang sử dụng.
+
+Mỗi bài có thẻ lật, phát âm, đánh dấu đã học, chuyển bài và kiểm tra nghĩa riêng. Kiểm tra chọn xong tự sang câu tiếp theo; kết quả lưu điểm tốt nhất và liệt kê từ sai. Có thể chuyển lại tab từ vựng theo chủ đề để dùng bộ N5 ban đầu.
+
+Để dùng danh sách của mình, mở **Thêm từ trong sách của bạn vào bài…**, nhập từng dòng theo mẫu `từ | cách đọc kana | romaji | nghĩa tiếng Việt`. Tối đa 200 từ nhập thêm mỗi bài, bỏ qua từ trùng từ/cách đọc. Dữ liệu riêng chỉ lưu trong trình duyệt, được đưa vào bản sao lưu JSON cùng tiến độ học từng bài. Các bản sao lưu cũ vẫn nhập được. Sau khi đánh dấu đã học, từ được thêm vào lịch ôn hiện có. Trình duyệt khác/thiết bị khác cần nhập bản sao lưu để chuyển dữ liệu.
+
+Kiểm tra: `node test-book.cjs`.
