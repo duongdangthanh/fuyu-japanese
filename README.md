@@ -102,3 +102,7 @@ Mỗi bài có thẻ lật, phát âm, đánh dấu đã học, chuyển bài v�
 Mục **Thêm từ trong sách của bạn vào bài…** nhận mỗi dòng theo mẫu `từ | cách đọc kana | romaji | nghĩa tiếng Việt`; tối đa 200 từ thêm mỗi bài. Dữ liệu riêng lưu trong trình duyệt. Sau khi đánh dấu đã học, từ được đưa vào lịch ôn hiện có.
 
 Kiểm tra: `npm test` (gồm kiểm tra 998 dòng nguồn và romaji).
+
+### Luyện từ vựng hai chiều
+
+Trong mỗi bài Minna và mục Ôn tập, chọn **Tiếng Nhật → nghĩa Việt**, **Nghĩa Việt → tiếng Nhật**, hoặc **Trộn hai chiều** trước khi bắt đầu kiểm tra. Mặc định trộn cân bằng hai chiều (số câu lẻ chênh một câu). Chiều ngược chỉ hiển thị nghĩa làm đề bài; các lựa chọn hiển thị từ tiếng Nhật kèm kana khi khác cách viết. Từ có cùng nghĩa chính xác với đáp án được loại khỏi lựa chọn nhiễu để tránh hai đáp án đúng. Điểm tốt nhất của bài là điểm chung các chiều. Bài Minna vẫn tự chuyển câu sau khi chọn; phần ôn theo lịch giữ bước xem phản hồi và tiếp tục.
