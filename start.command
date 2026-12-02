@@ -1,6 +1,6 @@
 #!/bin/zsh
 cd "${0:A:h}"
-if curl -fsS http://127.0.0.1:8765/ 2>/dev/null | /usr/bin/grep -q 'Komorebi'; then
+if curl -fsS http://127.0.0.1:8765/ 2>/dev/null | /usr/bin/grep -q 'Lớp Cô Đậu Đậu'; then
   open http://127.0.0.1:8765/
   exit 0
 fi

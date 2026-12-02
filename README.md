@@ -1,6 +1,6 @@
-# Komorebi — Học tiếng Nhật từ đầu
+# Lớp Cô Đậu Đậu — Học tiếng Nhật từ đầu
 
-Ứng dụng local bằng tiếng Việt, không cần tài khoản hay cài thư viện.
+Ứng dụng học tiếng Nhật của học sinh **Dương Đăng Thanh**, chạy local bằng tiếng Việt, không cần tài khoản hay cài thư viện.
 
 ## Chạy
 
