@@ -120,3 +120,9 @@ Trong mỗi bài Minna, chọn **Kiểu kiểm tra → Nghĩa Việt · tự gõ
 Chấp nhận cách viết kanji và kana của mục đang học, biến thể trong ngoặc/tùy chọn, các từ có nghĩa trùng chính xác trong dữ liệu. Chuẩn hóa ký tự full/half-width và coi hiragana/katakana cùng cách đọc là tương đương; không bỏ dấu âm đục, chữ nhỏ, âm ngắt hay trường âm. Với mẫu có ~, nhập phần cố định. Romaji không được chuyển thành tiếng Nhật để chấm. Đây là đối chiếu dữ liệu, không phải chấm nghĩa bằng AI: từ đồng nghĩa ngoài bộ từ có thể chưa được nhận diện.
 
 Sau khi kiểm tra, xem đáp án rồi sang câu tiếp theo. Kết quả tách khỏi điểm trắc nghiệm; có thể luyện lại riêng các từ sai. Phiên tự gõ chưa lưu khi thoát hoặc tải lại trang.
+
+### Hỗ trợ học sinh chưa học kanji
+
+Câu hỏi từ vựng Nhật → Việt và bài tự nhớ luôn có cách đọc đầy đủ bằng hiragana. Ở chiều Việt → Nhật, mỗi lựa chọn tiếng Nhật cũng có hiragana kèm theo; phần ôn theo lịch hiển thị cách đọc cho từ trong đề. Các câu đáp án ngữ pháp có dòng hiragana riêng. Katakana trong cách đọc được chuyển sang hiragana (giữ ー để thể hiện trường âm). Ví dụ ビール → びーる.
+
+Bài tự gõ không lộ cách đọc trước khi trả lời; có thể gõ hoàn toàn bằng hiragana, sau khi chấm sẽ hiện kanji + hiragana để đối chiếu. Kiểm tra tự động bao phủ cách đọc của 998 mục từ và tất cả câu ngữ pháp kiểm tra hiện có. Từ tự nhập cần được cung cấp cách đọc kana đúng để hiển thị đầy đủ.
