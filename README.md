@@ -126,3 +126,17 @@ Sau khi kiểm tra, xem đáp án rồi sang câu tiếp theo. Kết quả tách
 Câu hỏi từ vựng Nhật → Việt và bài tự nhớ luôn có cách đọc đầy đủ bằng hiragana. Ở chiều Việt → Nhật, mỗi lựa chọn tiếng Nhật cũng có hiragana kèm theo; phần ôn theo lịch hiển thị cách đọc cho từ trong đề. Các câu đáp án ngữ pháp có dòng hiragana riêng. Katakana trong cách đọc được chuyển sang hiragana (giữ ー để thể hiện trường âm). Ví dụ ビール → びーる.
 
 Bài tự gõ không lộ cách đọc trước khi trả lời; có thể gõ hoàn toàn bằng hiragana, sau khi chấm sẽ hiện kanji + hiragana để đối chiếu. Kiểm tra tự động bao phủ cách đọc của 998 mục từ và tất cả câu ngữ pháp kiểm tra hiện có. Từ tự nhập cần được cung cấp cách đọc kana đúng để hiển thị đầy đủ.
+
+## Tích hợp dữ liệu bài 1–15 (ngữ pháp, hội thoại, bài tập)
+
+Nguồn mới `content/minna_nihongo_bai1-15_full.json` được giữ nguyên. Kết quả đối chiếu: **705 mục từ trong nguồn trùng chính xác từ/kana/nghĩa với bài 1–15 của bộ 998 mục hiện có**. Không bổ sung bản trùng vào danh sách học hoặc thay đổi khóa tiến độ từ vựng. Dữ liệu mới bổ sung **82 mục ngữ pháp, 15 hội thoại gồm 114 lượt nói và 90 bài tập**.
+
+Trong menu **Minna · Học bài 1–15**, mỗi bài có tổng quan học ngắn, ngữ pháp và ví dụ có giọng đọc, hội thoại với nghĩa ẩn từng lượt, bài tập chọn đáp án/điền chỗ trống/dịch Việt → Nhật. Từ vựng dùng lại thẻ và kiểm tra hiện có. Bài Minna từ vựng 1–15 có nút dẫn đến nội dung đầy đủ. Các bài bảng chữ và ngữ pháp nền tảng cũ vẫn giữ nguyên.
+
+Hiragana được lấy từ trường kana của nguồn khi có, chuyển katakana sang hiragana; các đề/đáp án thiếu kana được bổ sung bằng từ điển có sẵn và bảng đọc đã rà tại `content/minna-course-overrides.json`. Build dừng nếu đề, đáp án, ví dụ hoặc lượt hội thoại vẫn thiếu cách đọc. Cả các lựa chọn sai có kanji cũng được đọc đầy đủ để học sinh chưa học kanji sử dụng được.
+
+Rà bài tập: đáp án trắc nghiệm của nguồn đặt ở vị trí đầu, nên ứng dụng trộn vị trí trước khi hiển thị. Một số câu thiếu ngữ cảnh (1-ex1, 3-ex5, 9-ex2, 13-ex5, 15-ex3) được thêm chú thích phạm vi hỏi để tránh loại một lựa chọn đúng ở ngữ cảnh khác. Giữ nguyên các đáp án mẫu của nguồn. Bài dịch chấp nhận hiragana, một số trường hợp có/không chủ ngữ わたしは và に/へ với nơi đến Nhật Bản. Đây là chấm khớp đáp án mẫu và biến thể có giới hạn, không đánh giá ngữ nghĩa tất cả câu dịch; giao diện ghi “chưa khớp đáp án mẫu” và đưa mẫu/giải thích để đối chiếu.
+
+Tiến độ mới `minnaStudy` lưu mẫu ngữ pháp đã đọc, hội thoại đã học và từng câu bài tập (số lần thử, đã từng đúng, kết quả lần gần nhất); có ôn lại các câu lần gần nhất sai. Một bài được xem hoàn thành khi đánh dấu đọc hết ngữ pháp/hội thoại và từng làm đúng mọi bài tập. Tiến độ này vào bản sao lưu JSON và không thay thế tiến độ từ vựng/bảng chữ cũ. Đáp án được lưu ngay sau mỗi câu; khi tải lại trang, vào phần bài tập để chọn lại câu cần ôn, không khôi phục vị trí trong phiên đang làm.
+
+`scripts/import-minna-course.cjs` kiểm tra cấu trúc, số lượng, ID và đáp án trong lựa chọn, rồi sinh `minna-course-data.js`. `npm test` tái tạo dữ liệu và kiểm tra đối chiếu nguồn, loại trùng từ, phủ hiragana, bài dịch nhập kana, lưu/khôi phục tiến độ và ôn lại câu sai. Phát âm dùng giọng tổng hợp của thiết bị, không phải audio gốc giáo trình.
