@@ -112,3 +112,11 @@ Trong mỗi bài Minna và mục Ôn tập, chọn **Tiếng Nhật → nghĩa V
 Trong mỗi bài Minna, chọn **Kiểu kiểm tra → Chỉ đọc · tự nhớ nghĩa**, rồi bấm kiểm tra bài. Chỉ hiện tiếng Nhật và kana, không có romaji, nghĩa hay đáp án lựa chọn. Tự nghĩ/nói nghĩa hoặc ghi phỏng đoán vào ô tùy chọn, rồi bấm **Hiện nghĩa để đối chiếu**. Sau khi xem nghĩa, chọn **Nhớ đúng** hoặc **Cần ôn lại** để chuyển ngay sang từ tiếp theo.
 
 Cuối phiên hiển thị tỷ lệ tự đánh giá và các từ chưa nhớ; có thể chỉ luyện lại nhóm đó. Kết quả tự đánh giá không được gộp vào điểm trắc nghiệm tốt nhất. Không sử dụng microphone và không chấm lời nói/nghĩa tiếng Việt tự động. Phiên tự nhớ chưa được lưu khi tải lại trang hoặc thoát bài.
+
+### Nghĩa Việt → tự gõ tiếng Nhật
+
+Trong mỗi bài Minna, chọn **Kiểu kiểm tra → Nghĩa Việt · tự gõ tiếng Nhật**. Đề bài chỉ hiện nghĩa Việt; các đoạn tiếng Nhật có trong lời giải thích của nguồn được che để không lộ đáp án. Dùng bàn phím tiếng Nhật để nhập kana/kanji rồi bấm **Kiểm tra**. Bộ gõ IME được bảo vệ để Enter chọn chữ không đồng thời gửi câu trả lời khi còn đang ghép chữ.
+
+Chấp nhận cách viết kanji và kana của mục đang học, biến thể trong ngoặc/tùy chọn, các từ có nghĩa trùng chính xác trong dữ liệu. Chuẩn hóa ký tự full/half-width và coi hiragana/katakana cùng cách đọc là tương đương; không bỏ dấu âm đục, chữ nhỏ, âm ngắt hay trường âm. Với mẫu có ~, nhập phần cố định. Romaji không được chuyển thành tiếng Nhật để chấm. Đây là đối chiếu dữ liệu, không phải chấm nghĩa bằng AI: từ đồng nghĩa ngoài bộ từ có thể chưa được nhận diện.
+
+Sau khi kiểm tra, xem đáp án rồi sang câu tiếp theo. Kết quả tách khỏi điểm trắc nghiệm; có thể luyện lại riêng các từ sai. Phiên tự gõ chưa lưu khi thoát hoặc tải lại trang.
